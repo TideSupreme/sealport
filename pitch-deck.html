@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SealPort Pitch Deck</title>
+  <style>
+    :root { --ink:#07111f; --navy:#092238; --brand:#006d77; --accent:#ffb703; --paper:#f7f4ee; --muted:#6b7788; --line:#dfe7ea; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #111; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); }
+    .slide { width: 1280px; height: 720px; margin: 24px auto; padding: 54px; background: radial-gradient(circle at 8% 12%, rgba(255,183,3,.22), transparent 310px), linear-gradient(135deg, var(--paper), #eaf4f2); display: grid; grid-template-columns: 1fr 1fr; gap: 36px; overflow: hidden; }
+    .slide.full { grid-template-columns: 1fr; }
+    .kicker { color: var(--brand); font-size: 15px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 12px 0 0; font-size: 58px; line-height: .95; letter-spacing: -.06em; }
+    h2 { margin: 12px 0 0; font-size: 42px; line-height: 1; letter-spacing: -.04em; }
+    p, li { font-size: 23px; line-height: 1.38; color: var(--muted); }
+    ul { margin-top: 24px; padding-left: 26px; }
+    .card { background: rgba(255,255,255,.88); border: 1px solid rgba(9,34,56,.10); border-radius: 28px; padding: 32px; box-shadow: 0 22px 60px rgba(7,17,31,.14); }
+    .logo { display: inline-flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 900; }
+    .mark { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg, var(--accent), #ffe29a); }
+    .metric { padding: 24px; border-radius: 20px; background: rgba(0,109,119,.08); margin-top: 18px; }
+    .metric strong { color: var(--brand); font-size: 48px; display: block; }
+    .screen { background: #fff; border-radius: 26px; padding: 28px; box-shadow: 0 30px 80px rgba(7,17,31,.22); border: 1px solid var(--line); }
+    .screenNav { display: flex; justify-content: space-between; align-items: center; font-weight: 900; margin-bottom: 28px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; font-size: 15px; background: #fff; }
+    .button { display:inline-block; margin-top: 20px; border-radius: 14px; padding: 14px 22px; background: linear-gradient(135deg, var(--brand), #05515a); color: #fff; font-weight: 900; }
+    .field { height: 48px; border-radius: 14px; border: 1px solid var(--line); margin: 12px 0; background: #f9fbfb; }
+    .status { border-radius: 14px; padding: 15px; margin-top: 18px; font-weight: 900; background: rgba(20,122,75,.12); color: #147a4b; }
+    .danger { background: rgba(191,45,45,.12); color: #bf2d2d; }
+    .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; align-items: stretch; margin-top: 34px; }
+    .flow div { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; font-weight: 900; min-height: 120px; }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <div>
+      <div class="logo"><span class="mark">⚓</span>SealPort</div>
+      <p class="kicker">No code. No cargo theft.</p>
+      <h1>Delete the pickup PIN.</h1>
+      <p>Whoever has the release code can make a forty-foot box disappear. SealPort turns pickup into a cryptographic gate decision.</p>
+    </div>
+    <div class="card">
+      <div class="metric"><strong>$1T+</strong>trade still exposed to reusable bearer secrets</div>
+      <div class="metric"><strong>1</strong>forwarded code can move the wrong container</div>
+      <div class="metric"><strong>0</strong>release PINs stored in SealPort</div>
+    </div>
+  </section>
+
+  <section class="slide full">
+    <p class="kicker">Problem</p>
+    <h2>Port release is still “possession of a code equals possession of cargo.”</h2>
+    <div class="flow">
+      <div>Carrier emails PIN</div><div>Broker forwards it</div><div>Dispatcher screenshots it</div><div>Wrong driver gets it</div><div>Gate accepts it</div><div>Box vanishes</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <p class="kicker">Solution</p>
+      <h2>Bounded release authority over the asset.</h2>
+      <ul>
+        <li>Carrier release</li>
+        <li>Consignee consent</li>
+        <li>Customs and hold status</li>
+        <li>Assigned trucker identity</li>
+        <li>Terminal window and expiry</li>
+      </ul>
+    </div>
+    <div class="card"><h2>Right truck. Right gate. Right slot.</h2><p>All conditions satisfied: unlock. Anything else: visible refusal and an audit proof.</p></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <p class="kicker">Real app screen 1</p>
+      <h2>Login cover built in the app</h2>
+      <p>The scaffold welcome screen is gone. SealPort opens with a branded Tide login and product story.</p>
+    </div>
+    <div class="screen">
+      <div class="screenNav"><span>⚓ SealPort</span><span class="pill">No code. No cargo theft.</span></div>
+      <p class="kicker">Tide-powered container release</p>
+      <h2>End stolen pickups by deleting the pickup PIN.</h2>
+      <p>Carrier release, consignee consent, customs status, driver identity, terminal slot, and expiry must all line up.</p>
+      <span class="button">Continue with Tide</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="screen">
+      <div class="screenNav"><span>⚓ SealPort</span><span class="pill">Step 4</span></div>
+      <p class="kicker">Gate decision</p>
+      <h2>The gate asks conditions, not codes.</h2>
+      <div class="field"></div><div class="field"></div><div class="field"></div>
+      <span class="button">Submit gate decision</span>
+      <div class="status">UNLOCK: release authority consumed</div>
+    </div>
+    <div>
+      <p class="kicker">Real app screen 2</p>
+      <h2>The walkthrough submits the gate form.</h2>
+      <p>The page decrypts release, approval, and delegation packets, evaluates conditions, encrypts the decision proof, and visibly unlocks or refuses.</p>
+    </div>
+  </section>
+
+  <section class="slide full">
+    <p class="kicker">Tide edge</p>
+    <h2>Why no one else can build it this way</h2>
+    <div class="flow">
+      <div>Threshold login gates operators</div><div>Self-encryption seals release packets</div><div>Server JWT verification backs audit</div><div>Doken lends capability, not credentials</div><div>Forseti enforces policy in ORKs</div><div>No master PIN exists</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div><p class="kicker">Market</p><h2>Who buys</h2><ul><li>Terminal operators</li><li>Ocean carriers</li><li>Cargo insurers</li><li>Customs-adjacent compliance teams</li></ul></div>
+    <div class="card"><p class="kicker">Ask</p><h2>Fund the end of pickup-code cargo theft.</h2><p>SealPort makes stolen release codes obsolete by turning every pickup into a Tide-governed, one-use gate decision.</p></div>
+  </section>
+</body>
+</html>
